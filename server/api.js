@@ -142,7 +142,7 @@ function imageRowForUser(id, user) {
 /* ---------------------------------- health --------------------------------- */
 
 api.get('/health', (_req, res) => {
-  res.json({ ok: true, service: 'hiddenart-qr', time: new Date().toISOString() });
+  res.json({ status: 'ok', ok: true, service: 'hiddenart-qr', time: new Date().toISOString() });
 });
 
 /* ----------------------------------- auth ---------------------------------- */
@@ -414,8 +414,7 @@ api.get('/gallery', requireAuth, (req, res) => {
   if (q) {
     clauses.push('(url LIKE ? OR title LIKE ?)');
     params.push(`%${q}%`, `%${q}%`);
-  }
-  if (scannable === 'yes') clauses.push('scannable = 1');
+  }  if (scannable === 'yes') clauses.push('scannable = 1');
   if (scannable === 'no') clauses.push('scannable = 0');
   if (from) {
     clauses.push('created_at >= ?');

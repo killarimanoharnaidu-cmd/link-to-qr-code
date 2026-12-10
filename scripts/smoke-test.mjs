@@ -186,8 +186,14 @@ try {
 
   const gallery = await call('/api/gallery');
   assert(gallery.status === 200 && gallery.json.images.length === 2, 'gallery lists only this user images', String(gallery.json?.images?.length));
-  const search = await call('/api/gallery?q=dunes');
-  assert(search.json.images.length === 1, 'gallery search filters results');
+  const search = await call('/api/gallery?q=hiddenart.example.org');
+  assert(
+    search.json.images.length === 1 && search.json.images[0].id === created.json.image.id,
+    'gallery search filters by destination URL',
+    JSON.stringify(search.json?.images?.map((image) => image.url)),
+  );
+  const noMatch = await call('/api/gallery?q=does-not-exist-anywhere');
+  assert(noMatch.json.images.length === 0, 'gallery search excludes non-matching links');
 
   const dashboard = await call('/api/dashboard');
   assert(dashboard.status === 200 && dashboard.json.stats.total === 2, 'dashboard counts generated images');
