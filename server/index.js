@@ -26,7 +26,8 @@ app.use('/api', api);
 const distDir = path.join(__dirname, '..', 'dist');
 if (fs.existsSync(distDir)) {
   app.use(express.static(distDir, { index: false, maxAge: '1h' }));
-  app.get('/*splat', (req, res, next) => {
+  // Express 5 (path-to-regexp v8) needs the brace form so the bare root path also matches.
+  app.get('/{*splat}', (req, res, next) => {
     if (req.path.startsWith('/api/')) return next();
     res.sendFile(path.join(distDir, 'index.html'));
   });
