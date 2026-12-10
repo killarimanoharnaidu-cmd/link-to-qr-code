@@ -248,6 +248,13 @@ try {
   const profile = await call('/api/auth/profile', { method: 'PATCH', body: { name: 'Renamed Tester' } });
   assert(profile.status === 200 && profile.json.user.name === 'Renamed Tester', 'profile update persists');
 
+  const root = await fetch(`${BASE}/`);
+  assert(
+    root.status === 200 && (await root.text()).includes('<div id="root">'),
+    'root route serves the built client',
+    `status ${root.status}`,
+  );
+
   const spa = await fetch(`${BASE}/create`);
   assert(spa.status === 200 && (await spa.text()).includes('<div id="root">'), 'SPA routes are served for deep links');
 
